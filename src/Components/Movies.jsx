@@ -8,7 +8,7 @@ import MovieCard from "../Templates/MovieCard";
 
 // * e.currentTarget.value -> value koji mi imamo
 
-// * onInput={ (e) => setMovieName(e.currentTarget.value -> kada sesvaki put ukuca nesto: mi cemo setovati movieName sa tom vrednoscu koju je krisnik uneo ***
+// *** onInput={ (e) => setMovieName(e.currentTarget.value -> kada sesvaki put ukuca nesto: mi cemo setovati movieName sa tom vrednoscu koju je krisnik uneo ***
 
 // * const [movieName, setMovieName] = useState() -> napravili smo state koji ce drzati ime tog filma ***
 
@@ -23,11 +23,12 @@ import MovieCard from "../Templates/MovieCard";
 
 // * lord of the rings na page load (kada se ocita srtanica) resenje: useState("Lord of the rings")
 
-// ** re-renderovanje: kada god dodje do promene neke komponente: na primer: da se promenio state -> ta kmoponenta se re-rendeuje
+
+// * use efect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje -> tada taj kod treba da se izvrsi(page load u javascripti) 
 
 // menja state ona se renderuje: dobijamo infilte loop / resenje use efect
 
-// * use efect = uloga mi je da se neki kod izvrsi, kada se ta kmoponenta renderuje, kada je zavrseno to renderovanje -> tada taj kod treba da se izvrsi(page load u javascripti) 
+// ** re-renderovanje: kada god dodje do promene neke komponente: na primer: da se promenio state -> ta kmoponenta se re-rendeuje
 
 /**
  * * U reactu po defautu nam je ukljucen: stict mode (striktni mod): uloga strikt mo da je da sve sto mi uradimo, on uradi jos jednom, primer: pozivanje api -> on ce jos jednom da pozove api -> cisto da se uveri da je react kod funkcionise
@@ -52,7 +53,11 @@ import MovieCard from "../Templates/MovieCard";
  */
 
 const Movies = () => {
-    // text: text za movieName
+
+    // text: text za movieName / napravili smo state koji ce nam drzati ime tog filma: setMovieName
+    // const [movieName, setMovieName] = useState();
+
+    // resenje: treba da pokazemo: lord of the rings filmove na page load-u (da to bude default) -> da bude default: useState("Lord of the rings") -> da prvi put kada se ocita komponenta da pozove * !
     const [movieName, setMovieName] = useState("Lord of the rings");
 
     // resenje: na search movie pretraga da se promeni slika
@@ -63,52 +68,54 @@ const Movies = () => {
     // metoda
     const searchMovieByTitle = () => {
         // console.log("Hello World")
-        // console.log(movieName)
+        console.log(movieName)
 
         // * DOMACI: cim se ocita stranica u konzoli ispisati da pokusa da nadje Lord of the rings / treba da pozovemo api i da nadje sve filmove Lord of the rings
 
+        // * umesto Terminator ide movieName: zbog pretrage na osnovu movieName koji smo mi uneli
+        // https://www.omdbapi.com/?t=Terminator
 
         axios.get(`${import.meta.env.VITE_OMDBAPI_URL}?t=${movieName}&apikey=${import.meta.env.VITE_OMDBAPI_KEY}`)
 
         // axios.get(import.meta.env.VITE_OMDBAPI_URL+"?t="+movieName+"&apikey="+import.meta.env.VITE_OMDBAPI_KEY)
-            // resenje: za movieData
+            // * resenje: za movieData
+            // response vec dobijamo od servera, i umesto console.log,  setMovieData
             // -> kada doijem oodgovor od servera: mi hocemo da podesimo kao: movieData !*
+
             .then(response => setMovieData(response.data))
             // .then(response => console.log(response.data)) 
             .catch(error => console.log(error))
 
     }
 
+    // * uloga useEffect: jeste da izvrsi neki kod na pageload ili kada komponenta renderovanje
     // Kako se piise
     useEffect( () => {
         searchMovieByTitle();
-    }, []); // ako zelimo da se nesatoo izvrsi samo jednom: staviti  prazan array[]
+    }, []); // prazni array[] -> u prevodu: treba da prosledimo metodu koja se poziva da renderuje / * ako zelimo da se nesto izvrsi samo jednom: staviti  prazan array[] * !
 
-    // nasa meteoda cita iz statea: po defaultui podesava:  useState("Lord of the rings")
+    // * pozivanje nase metode: metoda cita iz steta: rekli smo da je defaultni state: useState("Lord of the rings") / ** on po defaultu podesava lord of the rings poziva api
+
+    // searchMovieByTitle();
+
+    // * nasa meteoda cita iz statea: po defaultui podesava:  useState("Lord of the rings")
     // searchMovieByTitle(); // pozivanje metode
     // setMovieName("Test")
 
     return (
         <>
             <form>
-                <input type="text" onInput={ (e) => setMovieName(e.currentTarget.value)}/>
+                <input type="text" onInput={ (e) => setMovieName(e.currentTarget.value)} />
                 <button type="button" onClick={searchMovieByTitle}>Search movie</button>
             </form>
 
-            {/* resenje domaceg: movieData */}
+            {/* resenje domaceg: movieData / ispisivanje */}
             {/* <img src={movieData.Poster} alt="" />
             <h3>{movieData.Title}</h3>
             <p>{movieData.Plot}</p> */}
 
             {/* movieCard: za pokazivanje podataka , preko propa prihvata podatke ({movie}) , pozovemo movieCard i prosledimo informacije  */}
-            
-            {/* <MovieCard movie={movieData} /> */}
-
-
-            {/* <form>
-                <input type="text" onInput={ (e) => setMovieName(e.currentTarget.value)} />
-                <button type="button" onClick={searchMovieByTitle}>Search movie</button>
-            </form> */}
+            <MovieCard movie={movieData}/>
         </>
     )
 }

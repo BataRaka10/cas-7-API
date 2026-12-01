@@ -115,7 +115,7 @@ function App() {
 		<>
 			<Movies />
 
-			<Movies2 />
+			{/* <Movies2 /> */}
 		</>
 	);
 }
