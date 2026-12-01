@@ -7,6 +7,19 @@ import axios from "axios";
 import Movies from "./Components/Movies";
 import MovieCard from "./Templates/MovieCard";
 import Movies2 from "./Components/Movies2";
+// * CAS 9.
+import Navigation from "./Templates/Snipets/Navigation";
+import "bootstrap/dist/css/bootstrap.min.css"
+import Footer from "./Templates/Snipets/Footer";
+
+// * vezba: kako se preko bootstrapa ovde dodaje container !
+// * vezba: napraviti footer
+// * vezba: navigacija dark tema
+// * domaci: da napisemo jednu metodu koja kada se klikne na search da nam ispise sta mi trazimo / 1.korak pretraga koja ce pretraziviti rezultate ***
+
+// * sledeci korak: da mi prvo prikazemo Serch rezultate
+
+
 
 const API_KEY = "b676ab91";
 
@@ -113,8 +126,10 @@ function App() {
 
 	return (
 		<>
+			<Navigation />
 			<Movies />
-
+			
+			<Footer />
 			{/* <Movies2 /> */}
 		</>
 	);
